@@ -9,7 +9,7 @@
 
     <changeSet id="1" author="dawood">
 
-        <createTable tableName="book">
+        <createTable tableName="country">
 
             <column name="id" type="BIGINT"
                     autoIncrement="true">
@@ -20,11 +20,6 @@
             <column name="name" type="VARCHAR(200)">
                 <constraints nullable="false"/>
             </column>
-
-            <column name="subject" type="VARCHAR(50)"/>
-
-            <column name="count" type="INT"/>
-            <column name="price" type="DECIMAL(10,2)"/>
 
         </createTable>
 
