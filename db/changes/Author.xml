@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+      http://www.liquibase.org/xml/ns/dbchangelog
+      https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1" author="dawood">
+
+        <createTable tableName="author">
+
+            <column name="id" type="BIGINT"
+                    autoIncrement="true">
+                <constraints primaryKey="true"
+                             nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="country" type="BIGINT">
+                <constraints
+                foreignKeyName ="fk_author_country"
+                referencedTableName ="country"
+                referencedColumnNames ="id"
+                />
+            </column>
+
+            <column name="count" type="INT"/>
+            <column name="price" type="DECIMAL(10,2)"/>
+
+        </createTable>
+
+    </changeSet>
+
+</databaseChangeLog>
